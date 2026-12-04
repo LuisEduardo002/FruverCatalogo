@@ -33,7 +33,7 @@ function norm(value) {
  * Clave: nombre de la web normalizado. Valor: nombre en GridPOS.
  */
 const ALIASES = {
-  arveja: "ALVERJA KG",
+  arveja: "ALVERJA DESGRANADA",
   zucchini: "ZUKINI KG",
   "lechuga batavia": "BATAVIA UND",
   "bulto papa": "PAPA PARDA X BULTO",
