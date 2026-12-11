@@ -20,7 +20,8 @@ function lineaFija(item) {
   const detalle = cantidad > 1 ? ` × ${cantidad}` : "";
   const subtotal = Number(item.precioFijo || 0) * cantidad;
   const presentacion = item.presentacion ? ` (${item.presentacion})` : "";
-  return `- ${item.nombre}${presentacion}${detalle} — ${formatPrice(subtotal)}`;
+  const incluye = Array.isArray(item.incluye) ? `\n   Incluye: ${item.incluye.join(", ")}` : "";
+  return `- ${item.nombre}${presentacion}${detalle} — ${formatPrice(subtotal)}${incluye}`;
 }
 
 /**
@@ -29,7 +30,7 @@ function lineaFija(item) {
  *   o fijas [{ nombre, emoji, precioFijo, presentacion, cantidad }]
  * @param {number} total - Total del pedido (se recalcula si no se pasa)
  */
-export function buildWhatsAppMessage(cartItems, total) {
+export function buildWhatsAppMessage(cartItems, total, entrega = {}) {
   const itemLines = cartItems
     .map((item) => (esPeso(item) ? lineaPeso(item) : lineaFija(item)))
     .join("\n");
@@ -45,7 +46,9 @@ export function buildWhatsAppMessage(cartItems, total) {
           if (esPeso(item)) return acc + precioPorPeso(item.precioPorKg, item.gramos);
           return acc + Number(item.precioFijo || 0) * Number(item.cantidad || 0);
         }, 0);
-  const totalFinal = subtotal + COSTO_DOMICILIO;
+  const costoEnvio = typeof entrega.domicilio === "number" ? entrega.domicilio : COSTO_DOMICILIO;
+  const totalFinal = subtotal + costoEnvio;
+  const lineaBarrio = entrega.barrio ? `Barrio: ${entrega.barrio}\n` : "";
 
   const resumenPeso =
     pesoTotalGramos > 0 ? `Peso total aprox: ${formatearPesoTotal(pesoTotalGramos)}\n` : "";
@@ -57,7 +60,7 @@ Quiero hacer mi mercado:
 ${itemLines}
 
 ${resumenPeso}Subtotal: ${formatPrice(subtotal)}
-Domicilio: ${formatPrice(COSTO_DOMICILIO)}
+${lineaBarrio}Domicilio: ${formatPrice(costoEnvio)}
 Total a pagar: ${formatPrice(totalFinal)}
 
 ¿Me confirman el pedido? Gracias.
@@ -67,8 +70,8 @@ Total a pagar: ${formatPrice(totalFinal)}
 }
 
 /** Abre WhatsApp con el pedido. */
-export function openWhatsApp(cartItems, total) {
-  const message = buildWhatsAppMessage(cartItems, total);
+export function openWhatsApp(cartItems, total, entrega) {
+  const message = buildWhatsAppMessage(cartItems, total, entrega);
   const url = buildWhatsAppLink(message);
   trackMetaEvent("Contact");
   trackMetaEvent("Lead", { currency: "COP", value: typeof total === "number" ? total : undefined, num_items: cartItems.length });

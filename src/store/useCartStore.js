@@ -46,7 +46,12 @@ function snapshotProducto(product) {
   if (esPeso(product)) {
     return { ...base, precioPorKg: product.precioPorKg };
   }
-  return { ...base, precioFijo: product.precioFijo, presentacion: product.presentacion };
+  return {
+    ...base,
+    precioFijo: product.precioFijo,
+    presentacion: product.presentacion,
+    ...(product.esCombo ? { esCombo: true, incluye: product.incluye, incluyeDomicilio: !!product.incluyeDomicilio } : {}),
+  };
 }
 
 function sanitizeCantidad(cantidad) {

@@ -128,7 +128,7 @@ function isFixed(product) {
 }
 
 function applyPrice(product, hit) {
-  if (!hit || !hit.price) return product;
+  if (!hit || !hit.price || product.esCombo) return product;
   return isFixed(product)
     ? { ...product, precioFijo: hit.price }
     : { ...product, precioPorKg: hit.price };

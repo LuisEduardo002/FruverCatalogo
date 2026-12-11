@@ -18,7 +18,7 @@ const { SITE_URL, SITE_NAME, NAP } = require('./utils/site.cjs');
 const { loadPerfumes } = require('./utils/parsePerfumes.cjs');
 
 const DIST = path.join(__dirname, '..', 'dist');
-const CATEGORIAS = ['Frutas', 'Verduras', 'Tubérculos', 'Hierbas', 'Lácteos', 'Despensa', 'Bebidas'];
+const CATEGORIAS = ['Combos', 'Frutas', 'Verduras', 'Tubérculos', 'Hierbas', 'Lácteos', 'Despensa', 'Bebidas'];
 const WA = `https://wa.me/${NAP.whatsapp}`;
 
 const productos = loadPerfumes();

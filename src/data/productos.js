@@ -15,8 +15,9 @@
  */
 
 import { IMAGENES } from './imagenes';
+import { combos } from './combos';
 
-export const CATEGORIAS_FRUVER = ['Frutas', 'Verduras', 'Tubérculos', 'Hierbas', 'Lácteos', 'Despensa', 'Bebidas'];
+export const CATEGORIAS_FRUVER = ['Combos', 'Frutas', 'Verduras', 'Tubérculos', 'Hierbas', 'Lácteos', 'Despensa', 'Bebidas'];
 
 export const productos = [
   // ───────── FRUTAS POR PESO ─────────
@@ -1368,3 +1369,6 @@ export const productos = [
 for (const producto of productos) {
   if (IMAGENES[producto.id]) producto.imagen = IMAGENES[producto.id];
 }
+
+// Los combos van primero en el catálogo.
+productos.unshift(...combos);

@@ -224,6 +224,14 @@ export default function Product() {
               </>
             )}
             <p className="mt-7 leading-7 text-slate-600">{product.descripcion}</p>
+            {Array.isArray(product.incluye) && (
+              <div className="mt-5 rounded-2xl border border-green-200 bg-green-50 p-4">
+                <p className="text-sm font-semibold text-green-800">Este combo incluye:</p>
+                <ul className="mt-2 grid grid-cols-1 gap-x-4 gap-y-1 text-sm text-slate-700 sm:grid-cols-2">
+                  {product.incluye.map((linea) => <li key={linea}>✓ {linea}</li>)}
+                </ul>
+              </div>
+            )}
 
             {porPeso ? (
               <>
