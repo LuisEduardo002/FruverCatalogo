@@ -18,6 +18,7 @@ import Contact from '../pages/Contact';
 import Finanzas from '../pages/Finanzas';
 import { getAllProducts, getCategories } from '../services/productService';
 import { trackPageView } from '../utils/ga4';
+import { trackMetaPageView } from '../utils/metaPixel';
 
 async function catalogLoader() {
   const [products, categories] = await Promise.all([
@@ -49,6 +50,7 @@ const MainLayout = () => {
 
   useEffect(() => {
     trackPageView(location.pathname + location.search);
+    trackMetaPageView();
   }, [location]);
 
   return (

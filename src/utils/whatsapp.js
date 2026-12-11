@@ -6,6 +6,7 @@
 import { formatPrice } from "./formatPrice";
 import { esPeso, formatearPeso, formatearPesoTotal, precioPorPeso } from "./peso";
 import { COSTO_DOMICILIO } from "../config/site";
+import { trackMetaEvent } from "./metaPixel";
 
 // Número desde .env (VITE_WHATSAPP_NUMBER)
 const PHONE_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || "573207141222";
@@ -69,6 +70,8 @@ Total a pagar: ${formatPrice(totalFinal)}
 export function openWhatsApp(cartItems, total) {
   const message = buildWhatsAppMessage(cartItems, total);
   const url = buildWhatsAppLink(message);
+  trackMetaEvent("Contact");
+  trackMetaEvent("Lead", { currency: "COP", value: typeof total === "number" ? total : undefined, num_items: cartItems.length });
 
   window.open(url, "_blank");
 }

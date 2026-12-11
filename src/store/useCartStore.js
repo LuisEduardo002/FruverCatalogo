@@ -19,6 +19,7 @@
  * }
  */
 
+import { trackMetaEvent } from '../utils/metaPixel';
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { productos } from "../data/productos";
@@ -68,6 +69,7 @@ const useCartStore = create(
        * - Fijo: `valor` es cantidad (se suma si ya existe).
        */
       addToCart: (product, valor = null) => {
+        trackMetaEvent('AddToCart', { content_ids: [String(product.id)], content_name: product.nombre, content_type: 'product', currency: 'COP' });
         if (esPeso(product)) {
           const peso = normalizarGramos(valor ?? 500);
           return set((state) => {
