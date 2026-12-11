@@ -23,14 +23,13 @@ export const combos = [
     nombre: 'Combo Especial',
     precioFijo: 99990,
     imagen: imgEspecial,
-    incluyeDomicilio: true,
-    descripcion: 'El mercado completo de frutas y verduras con cubeta de huevos AA. Domicilio incluido.',
+    descripcion: 'El mercado completo de frutas y verduras con cubeta de huevos AA.',
     incluye: [
       'Tomate 3 lb', 'Zanahoria 1 kg', 'Cebolla de huevo 1 kg', 'Papa parda 4 kg', 'Papa criolla 1 lb',
       'Cebolla larga 1 lb', 'Plátano verde 2 kg', 'Plátano maduro 1 kg', 'Lechuga 1', 'Yuca 1 lb',
       'Tomate de árbol 1 lb', 'Lulo 1 lb', 'Maracuyá 1 lb', 'Guayaba dulce 1 lb', 'Mora 1 lb',
       'Limón 1 kg', 'Cubeta de huevos AA', 'Bananos 3 lb', 'Papaya 1', 'Naranja 1 kg',
-      'Aguacate Hass 3 und', 'Piña 1', 'Domicilio',
+      'Aguacate Hass 3 und', 'Piña 1',
     ],
   },
   {
