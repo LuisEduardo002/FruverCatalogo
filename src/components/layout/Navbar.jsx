@@ -25,6 +25,13 @@ export default function Navbar() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isSearchOpen]);
 
+  // El botón fijo del celular (MobileCta) abre el carrito con este evento.
+  useEffect(() => {
+    const abrirCarrito = () => setIsCartOpen(true);
+    window.addEventListener('fruver:abrir-carrito', abrirCarrito);
+    return () => window.removeEventListener('fruver:abrir-carrito', abrirCarrito);
+  }, []);
+
   useEffect(() => {
     if (isSearchOpen && searchInputRef.current) {
       searchInputRef.current.focus();
