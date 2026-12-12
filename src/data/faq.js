@@ -12,7 +12,7 @@ export const faqItems = [
     id: 'frescura',
     topic: 'compra',
     q: '¿El producto es fresco?',
-    a: 'Sí. Trabajamos con surtido diario en Cra. 14 #55d-148, Manizales. Si algo no está en su punto, te avisamos antes de confirmar el pedido.',
+    a: 'Sí. Trabajamos con surtido diario en Carrera 14 No. 56-90, Manizales. Si algo no está en su punto, te avisamos antes de confirmar el pedido.',
   },
   {
     id: 'entregas',
@@ -36,7 +36,7 @@ export const faqItems = [
     id: 'horario',
     topic: 'tienda',
     q: '¿Cuál es el horario?',
-    a: 'Lunes a sábado 8:00 a.m. – 9:00 p.m. Domingos 8:00 a.m. – 8:00 p.m. en Cra. 14 #55d-148, frente al Mallplaza, al lado de Concentrados del Centro, Manizales.',
+    a: 'Lunes a sábado 8:00 a.m. – 9:00 p.m. Domingos 8:00 a.m. – 8:00 p.m. en Carrera 14 No. 56-90, frente al Mallplaza, al lado de Concentrados del Centro, Manizales.',
   },
 ];
 

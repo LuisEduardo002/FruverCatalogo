@@ -9,7 +9,7 @@ const SITE_FULL_NAME='Fruver El Granjero';
 const NAP={
   name:SITE_NAME, alternateName:SITE_ALTERNATE_NAME, fullName:SITE_FULL_NAME, url:SITE_URL,
   email:'fruverelgranjero@gmail.com', telephone:'+57 320 7141222', telephoneDigits:'573207141222', whatsapp:'573207141222',
-  address:{ streetAddress:'Cra. 14 #55d-148', reference:'Frente al Mallplaza, al lado de Concentrados del Centro', addressLocality:'Manizales', addressRegion:'Caldas', postalCode:'170001', addressCountry:'CO', full:'Cra. 14 #55d-148, frente al Mallplaza, al lado de Concentrados del Centro, Manizales, Caldas, Colombia' },
+  address:{ streetAddress:'Carrera 14 No. 56-90', reference:'Frente al Mallplaza, al lado de Concentrados del Centro', addressLocality:'Manizales', addressRegion:'Caldas', postalCode:'170001', addressCountry:'CO', full:'Carrera 14 No. 56-90, frente al Mallplaza, al lado de Concentrados del Centro, Manizales, Caldas, Colombia' },
   geo:{ latitude:5.055, longitude:-75.484 },
   hours:{ days:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], opens:'08:00', closes:'21:00' },
   sunday:{ days:['Sunday'], opens:'08:00', closes:'20:00' },

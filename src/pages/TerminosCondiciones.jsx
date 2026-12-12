@@ -27,7 +27,7 @@ const TerminosCondiciones = () => {
             <KeyTakeaways
                 title="TL;DR: lo esencial de estos términos"
                 items={[
-                    'Somos fruver física en Manizales (Cra. 14 #55d-148, frente al Mallplaza, al lado de Concentrados del Centro) con catálogo web informativo: seleccionas y confirmas en tienda física o por WhatsApp.',
+                    'Somos fruver física en Manizales (Carrera 14 No. 56-90, frente al Mallplaza, al lado de Concentrados del Centro) con catálogo web informativo: seleccionas y confirmas en tienda física o por WhatsApp.',
                     'No necesitas crear cuenta ni pagar en el sitio; los métodos de pago se coordinan al confirmar el pedido en tienda o por WhatsApp. No somos tienda digital pura.',
                     'Los tiempos de entrega son estimados y varían según ciudad y transportadora.',
                     'Cambios, devoluciones y garantías se rigen por la legislación colombiana: escríbenos a fruverelgranjero@gmail.com para gestionarlos.',
@@ -129,7 +129,7 @@ const TerminosCondiciones = () => {
 
                 <p>
                     Somos principalmente un fruver físico ubicada en Manizales
-                    (Cra. 14 #55d-148, frente al Mallplaza, al lado de Concentrados del Centro) con atención presencial.
+                    (Carrera 14 No. 56-90, frente al Mallplaza, al lado de Concentrados del Centro) con atención presencial.
                     Nuestro sitio web es únicamente un catálogo informativo para consultar
                     productos y precios; no es una tienda digital con pago online.
                 </p>

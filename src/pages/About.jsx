@@ -13,7 +13,7 @@ const About = () => {
     <main className="max-w-4xl mx-auto px-6 py-12 text-gray-800">
       <h1 className="text-3xl font-bold mb-4">Sobre Fruver El Granjero 🥬</h1>
       <p className="mb-6 text-lg leading-relaxed text-slate-700">
-        Somos el fruver de la Cra. 14 #55d-148 en Manizales, frente al Mallplaza,
+        Somos el fruver de la Carrera 14 No. 56-90 en Manizales, frente al Mallplaza,
         al lado de Concentrados del Centro. Todos los días seleccionamos frutas,
         verduras, tubérculos y hierbas frescas para tu hogar. Esta página es nuestro catálogo en línea:
         eliges el peso en gramos, agregas a la canasta y confirmas por WhatsApp al +57 320 7141222.
@@ -47,7 +47,7 @@ const About = () => {
           <h2 className="text-xl font-semibold mb-3">2. Dónde estamos</h2>
           <div className="mt-4 rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm">
             <p><strong>Fruver El Granjero</strong></p>
-            <p>Cra. 14 #55d-148, frente al Mallplaza, al lado de Concentrados del Centro, Manizales, Caldas</p>
+            <p>Carrera 14 No. 56-90, frente al Mallplaza, al lado de Concentrados del Centro, Manizales, Caldas</p>
             <p>WhatsApp: +57 320 7141222 · Horario: Lun. a sáb. 8:00 a.m.–9:00 p.m. · Dom. 8:00 a.m.–8:00 p.m.</p>
           </div>
         </div>

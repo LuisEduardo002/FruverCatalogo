@@ -114,7 +114,7 @@ export default function Home() {
 
               <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-medium text-white/90">
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-4 w-4 text-green-400" /> Cra. 14 #55d-148, frente al Mallplaza
+                  <MapPin className="h-4 w-4 text-green-400" /> Carrera 14 No. 56-90, frente al Mallplaza
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Clock className="h-4 w-4 text-green-400" /> Lun. a sáb. 8 a.m.–9 p.m. · Dom. 8 a.m.–8 p.m.

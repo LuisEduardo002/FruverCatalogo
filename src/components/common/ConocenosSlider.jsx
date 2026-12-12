@@ -29,7 +29,7 @@ export default function ConocenosSlider() {
         <div className="mb-8 text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-green-400">Conócenos</p>
           <h2 className="mt-3 font-serif text-3xl text-white md:text-4xl">Así es nuestro fruver</h2>
-          <p className="mt-2 text-sm text-slate-400">Te esperamos en Cra. 14 #55d-148, frente al Mallplaza, Manizales.</p>
+          <p className="mt-2 text-sm text-slate-400">Te esperamos en Carrera 14 No. 56-90, frente al Mallplaza, Manizales.</p>
         </div>
 
         <div className="group/carousel relative mx-auto max-w-4xl px-2 sm:px-12">
