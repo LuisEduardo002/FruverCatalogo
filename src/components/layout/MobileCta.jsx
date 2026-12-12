@@ -1,6 +1,13 @@
 import { Link } from 'react-router-dom';
 import { MessageCircle, Store } from 'lucide-react';
 import { buildWhatsAppLink } from '../../utils/whatsapp';
+import { trackMetaEvent } from '../../utils/metaPixel';
+
+// Pedido directo por chat: también cuenta como cliente potencial en Meta.
+function registrarPedidoDirecto() {
+  trackMetaEvent('Contact');
+  trackMetaEvent('Lead', { content_name: 'Pedido directo por WhatsApp' });
+}
 
 export default function MobileCta() {
   return (
@@ -16,6 +23,7 @@ export default function MobileCta() {
           href={buildWhatsAppLink('Hola Fruver El Granjero, quiero hacer un pedido')}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={registrarPedidoDirecto}
           className="flex flex-1 items-center justify-center gap-2 rounded-full bg-green-700 py-3 text-sm font-medium text-white transition-colors hover:bg-green-800"
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" /> Pedir por WhatsApp
