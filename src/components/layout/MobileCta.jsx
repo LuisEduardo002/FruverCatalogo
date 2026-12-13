@@ -31,7 +31,7 @@ export default function MobileCta() {
         <button
           type="button"
           onClick={pedir}
-          className="flex flex-1 items-center justify-center gap-2 rounded-full bg-green-700 py-3 text-sm font-medium text-white transition-colors hover:bg-green-800"
+          className="flex flex-[1.5] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-green-700 py-3 text-sm font-medium text-white transition-colors hover:bg-green-800"
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" /> Pedir por WhatsApp
         </button>

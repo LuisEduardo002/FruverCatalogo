@@ -10,6 +10,7 @@ import FilterSidebar from '../components/common/FilterSidebar';
 import SortSelect from '../components/common/SortSelect';
 import ActiveFilters from '../components/common/ActiveFilters';
 import ProductGrid from '../components/product/ProductGrid';
+import CombosDestacados from '../components/product/CombosDestacados';
 import Button from '../components/common/Button';
 
 import { useProducts } from '../hooks/useProducts';
@@ -185,6 +186,10 @@ export default function Catalog() {
     selectedCategory && { id: 'category', label: `Categoría: ${selectedCategory}`, onRemove: () => setSelectedCategory('') },
   ].filter(Boolean);
 
+  // Sin filtros, los combos van destacados arriba y no se repiten en la lista.
+  const mostrarCombos = !searchTerm && !selectedCategory;
+  const productosLista = mostrarCombos ? products.filter((p) => !p.esCombo) : products;
+
   const observerTarget = useRef(null);
 
   useEffect(() => {
@@ -204,6 +209,8 @@ export default function Catalog() {
           title="Catálogo del Fruver"
           subtitle="Elige por peso en gramos, o por unidad, bandeja y litro, y confirma por WhatsApp."
         />
+
+        {mostrarCombos && <CombosDestacados onProductNavigate={handleProductNavigation} />}
 
         <div className="flex flex-col md:flex-row gap-4 items-center justify-between mb-8">
           <div className="w-full md:w-96">
@@ -264,7 +271,7 @@ export default function Catalog() {
               <div className="py-20 text-center text-slate-400">Cargando catálogo...</div>
             ) : (
               <>
-                <ProductGrid products={products} onProductNavigate={handleProductNavigation} isRestoring={navigationType === 'POP'} />
+                <ProductGrid products={productosLista} onProductNavigate={handleProductNavigation} isRestoring={navigationType === 'POP'} />
                 {hasMore && (
                   <div ref={observerTarget} className="mt-10 flex h-16 w-full items-center justify-center" aria-hidden="true">
                     <span className="animate-pulse text-sm text-slate-400">Cargando más productos frescos...</span>
